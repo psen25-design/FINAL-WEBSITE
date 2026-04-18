@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<head>
+    <meta name="Description" content="A webpage for navigation to productpage ">
+    <meta name="Keyword" content="Watch">
+    <meta name="author" content="kaushubh Chaudhary">
+    <meta http-equiv="refresh" content="120">
+    <link rel="stylesheet" type="text/css" href="..\css\style.css">
+    <title>product page</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+           width: 100%;
+           height: 100%;
+        }
+        .video-bg {
+            position: absolute;
+            top: 0;
+            
+            width: 100%;
+            height: 800px;
+            object-fit: cover; /* This maintains the aspect ratio */
+            z-index: -1; /* This ensures the video stays in the background */
+        }
+        .content {
+            position: relative;
+            z-index: 1; /* This ensures the content stays above the video */
+            color: white;
+            text-align: center;
+            
+        }
+        .content h1 {
+            margin-top: 20%;
+
+        }
+        nav {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        z-index: 3; /* Ensures the navbar is on top */
+    }
+    
+    nav .logo {
+        height: 50px;
+        
+        margin-right: 20px;
+    }
+    
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+    }
+    
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s ease;
+    }
+    
+    nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    </style>
+</head>
+<header>
+         <nav>
+        <img src="..\watch\logo.png" class="logo" alt="Logo">  <!--Logo of the company-->
+        <ul>
+            <li><a href="..\index page\index.html">Home</a></li>
+            <li><a href="..\html code for product page\productexplore.html">Product</a></li>
+            <li><a href="..\blog page\blog.html">Blog</a></li>
+            <li><a href="..\contactus\contact.html">Contact Us</a></li>
+            <li><a href="..\Aboutus\Aboutus.html">About Us</a></li>
+        </ul>
+    </nav>
+    </header>
+    <br><br><br>
+<body onscroll ="goToProducts()">
+    <video autoplay muted loop class="video-bg">
+        <source src="..\stock video\vecteezy_new-year-s-first-light-shining-through-melting-ice-clock-at_49116895.mov">
+    </video>
+    <div class="content">
+
+
+        <p style=" font-size: 50px; padding: 50px;font-family: times new roman,times,sheriff;"align="left"> <br><br><br><br><br>A fine<br> timepiece is part of<br> dressing like<br> a gentleman.<br></p>
+        
+        <img src="..\scroll-down-unscreen.gif" alt="gif" width="90px" height="90px">
+        
+        
+
+        
+        
+    </div>
+    
+
+    <script type="text/javascript">
+        function goToProducts() {
+            window.location = 'productpage.html';
+
+
+
+        }
+
+    </script>
+
+    
+</body>
+
+</html>

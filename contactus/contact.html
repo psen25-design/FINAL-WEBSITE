@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Mi-Rar</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black background */
+            color: #fff; /* White text */
+        }
+
+       
+
+        .header1 h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .header1 p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-top: 10px;
+        }
+        nav {
+  
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 3; /* Ensures the navbar is on top */
+}
+
+/* Logo Styling */
+nav .logo {
+  height: 50px;
+  margin-right: 20px;
+  
+}
+
+nav .logo:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+<!--Table-->
+nav table {
+  border-collapse: collapse;
+}
+
+nav table td {
+  vertical-align: middle;
+  padding: 10px;
+}
+
+/* Navigation List */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation Links */
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+        /* Contact Form Styles */
+        .contact-form {
+    background-color: #222; /* Dark background for the form */
+     
+    max-width: 1000px; /* Increased max width */
+    min-height: 0px; /* Increased minimum height */
+    margin: 50px auto;
+    padding: 40px; /* Increased padding for more space inside */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    display: flex;
+    flex-direction: column; /* Arrange content vertically */
+    align-items: flex-start; /* Align content to the start (left) */
+}
+
+.contact-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 2rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 5px;
+    color: #ddd;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    background-color: #007BFF;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.contact-form button:hover {
+    background-color: #0056b3;
+}
+
+/* Additional styling to ensure labels and inputs are stacked vertically */
+.contact-form .input-group {
+    width: 100%;
+    margin-bottom: 20px; /* Adds space between fields */
+}
+
+.contact-form .input-group label {
+    margin-bottom: 5px;
+}
+
+.contact-form .input-group input,
+.contact-form .input-group textarea {
+    width: 100%;
+}
+
+
+       
+        footer {
+    background: linear-gradient(90deg, #121212, #333333);
+    color: #fff;
+    padding: 40px 20px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .footer-logo {
+    font-size: 24px;
+    color: #f05422;
+    margin-bottom: 15px;
+  }
+  
+  .footer-section h3 {
+    margin-bottom: 10px;
+    border-bottom: 2px solid white;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-section ul li {
+    margin: 5px 0;
+  }
+  
+  .footer-section ul li a,
+  .footer-section a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  .footer-section a:hover {
+    color: #f05422;
+  }
+  
+  form {
+    display: flex;
+    align-items: center;
+  }
+  
+  form input {
+    padding: 10px;
+    flex: 1;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+  }
+  
+  form button {
+    background: #f05422;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0 5px 5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  form button:hover {
+    background: #fff;
+    color: #f05422;
+  }
+  
+  .social-icons a i {
+    width: 24px;
+    margin-right: 10px;
+    margin: 20px;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  
+
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <table>
+            <tr>
+                <!-- Logo Section -->
+                <td>
+                    <img src="..\watch\logo.png" class="logo" alt="Logo">  <!-- Logo of the company -->
+                </td>
+                
+                <!-- Navigation Links -->
+                <td>
+                    <ul>
+                        <li><a href="..\index page\index.html"> Home</a></li>
+                        <li><a href="..\html code for product page\productexplore.html">Product</a></li>
+                        <li><a href="..\blog page\blog.html">Blog</a></li>
+                        <li><a href="..\contactus\contact.html">Contact Us</a></li>
+                        <li><a href="..\Aboutus\Aboutus.html">About Us</a></li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </nav>
+</header>
+
+<header class=".header1">
+    <h1>Mi-Rar</h1>
+    
+</header>
+
+<main>
+    <div class="contact-form">
+        <h2>Contact Us</h2>
+        <br>
+        <br><br>
+        <br>
+        <form id="contactForm">
+            
+            <!-- First Name -->
+            <div class="input-group">
+                <label for="name">First Name</label>
+                <input type="text" id="name" name="name" placeholder="Your first name" required>
+            </div>
+
+            <!-- Last Name -->
+            <div class="input-group">
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Your last name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your email" required>
+            </div>
+
+            <!-- Message -->
+            <div class="input-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Your message" required></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</main>
+
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent page refresh
+
+        const name = document.getElementById('name').value;
+        const lastname = document.getElementById('lastname').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        // Simulate form processing (e.g., save to database or send email)
+        console.log("Form submitted:", { name, lastname, email, message });
+
+        // Feedback to the user
+        alert("Thank you, " + name + " " + lastname + "! Your message has been received.");
+        this.reset(); // Clear the form
+    });
+</script>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h2 class="footer-logo">Mi-Rar</h2><!--Company name include in footer-->
+        <p>
+         We sell the watch with the perfection of luxury. Mi-Rar the brand stand as a watch seller .We provide various category of watch.
+        </p>
+      </div>
+      <div class="footer-section">
+        <h3>Office</h3>
+        <p>
+          New Road, Sundhara, Kathmandu,<br>
+          Kathmandu, PIN 560066, Nepal
+        </p>
+        <a href="mailto:psen25@tbc.edu.np">psen25@tbc.edu.np</a><br>
+        <a href="tel:+977-9743442602">+977-9743442602</a>
+      </div>
+      <div class="footer-section">
+        <h3>Links</h3><!--Links-->
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="productpage.html">Product</a></li>
+          <li><a href="blog.html">Blog </a></li>
+          <li><a href="contactus.html">Contat Us </a></li>
+          <li><a href="Aboutus.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Newsletter</h3>
+        <form id="newsletter-form">
+          <input type="email" id="email" placeholder="Enter your email" required>
+          <button type="submit">➔</button>
+        </form>
+        <div class="social-icons"><!--social sites section-->
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-x"></i></a>
+          
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">Mi-Rar © 2026 | All Rights Reserved</p><!--All rights reserved tag-->
+  </footer>
+  <script src="scripts.js"></script>
+
+</body>
+</html>

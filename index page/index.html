@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Mi-Rar, your go-to platform for innovative products and services. Explore now!">
+<!--for better SEO-->
+    <title>Mi-Rar</title>
+    <link rel="stylesheet" href="flip.css">
+    <link rel="icon" href="..\watch\logo.png" type="image/x-icon">
+    <!--(Favicon)helps in branding consitency and aslo a website recognition-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    
+</head>
+<style>
+  body, html {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+
+        font-family: Arial, sans-serif;
+        
+        
+    }
+    
+    /* Hero Section */
+    .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        
+        
+    }
+    
+    .back-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        max-width: 100%;
+        max-height: 100%;
+        
+        z-index: 1; /* Ensures the video is below other elements */
+    }
+    
+    .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        z-index: 2; /* Brings the text above the video */
+    }
+    
+    .content h1 {
+        font-size: 64px;
+        margin-bottom: 16px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        
+    }
+    
+    
+    .explore-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 19.2px;
+        color: white;
+        background-color: #353536;
+        text-decoration: none;
+        border-radius: 5px;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+        transition: background-color 0.3s ease;
+       
+    }
+    
+    .explore-btn:hover {
+        background-color: #000000;
+    }
+    
+    /* Navigation Bar */
+nav {
+  
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 3; /* Ensures the navbar is on top */
+}
+
+/* Logo Styling */
+nav .logo {
+    height: 50px;
+    margin-right: 20px;
+    
+}
+
+nav .logo:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+<!--Table-->
+nav table {
+    border-collapse: collapse;
+}
+
+nav table td {
+    vertical-align: middle;
+    padding: 10px;
+}
+
+/* Navigation List */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Links */
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+    .div{
+        justify-content: flex-start; 
+        align-items: center;
+        size: 10%;
+        padding: 50px;
+        align-items: center;align-content: center;
+        
+
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fdf8e1;
+      text-align: center;
+      overflow-x: hidden;
+  
+      
+      
+    }
+
+    /* Header Section */
+    .main-header {
+      margin-top:0px ;
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    .product-header h1 {
+      font-size: 40px;
+      color: #666;
+    }
+
+    /* Product Container */
+    .product-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap; /* Makes it responsive */
+      padding: 1rem;
+    }
+
+    .product-item {
+      position: relative;
+      width: 300px;
+      cursor: pointer;
+      color: #666;
+      
+    }
+    
+
+    /* Product Images */
+    .product-item img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-item img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Product Info on Click (Initially Hidden) */
+    .product-info {
+      display: none;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+      transition: max-height 0.3s ease-in-out;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .product-info h3 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .product-info p {
+      margin: 0.5rem 0;
+    }
+
+    .product-info .price {
+      font-size: 1.2rem;
+      color: #ffd700;
+    }
+
+    
+    @media (max-width: 768px) {
+      .product-item {
+        width: 100%;
+      }
+    
+      
+    
+   
+    }
+    footer {
+    background: linear-gradient(90deg, #121212, #333333);
+    color: #fff;
+    padding: 40px 20px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .footer-logo {
+    font-size: 24px;
+    color: #f05422;
+    margin-bottom: 15px;
+  }
+  
+  .footer-section h3 {
+    margin-bottom: 10px;
+    border-bottom: 2px solid white;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-section ul li {
+    margin: 5px 0;
+  }
+  
+  .footer-section ul li a,
+  .footer-section a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  .footer-section a:hover {
+    color: #f05422;
+  }
+  
+  form {
+    display: flex;
+    align-items: center;
+  }
+  
+  form input {
+    padding: 10px;
+    flex: 1;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+  }
+  
+  form button {
+    background: #f05422;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0 5px 5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  form button:hover {
+    background: #fff;
+    color: #f05422;
+  }
+  
+  .social-icons a i {
+    width: 24px;
+    margin-right: 10px;
+    margin: 20px;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  
+  .image-box-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:#fdf8e1; /* Background color matching the uploaded image */
+    padding: 50px 0;
+}
+
+.image-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: white;
+}
+
+.image-box-content {
+    flex: 1;
+    text-align: left;
+    padding-right: 20px;
+}
+
+.image-box-content h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.image-box-content p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px; /* Add spacing between buttons */
+}
+
+.contact-btn, .message-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #2e2f30;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.contact-btn:hover, .message-btn:hover {
+    background-color: #0056b3;
+}
+
+.message-btn {
+    background-color: #28a745; /* Green color for the message button */
+}
+
+.message-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+}
+
+.image-box-image {
+    flex: 1;
+    text-align: right;
+}
+
+.image-box-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 5px;
+}
+ 
+
+  
+ 
+
+  
+</style>
+<body>
+    <div class="hero">
+        <video autoplay loop muted playsinline class="back-video"> <!--Added video and played in loop muted-->
+            <source src="..\watch\Bgvideo.mp4.mp4" type="video/mp4">
+            Your browser does not support the video tag. <img src="..\watch\fallback-image.jpg" alt="Background">
+            <!--If the browser do not support html5 video-->
+        </video>
+        <div class="content">
+            <h1>Mi-Rar</h1> <!--Brand name highligted in middle of the page-->
+        </div>
+    </div>
+    <header>
+      <nav>
+          <table>
+              <tr>
+                  <!-- Logo Section -->
+                  <td>
+                      <img src="..\watch\logo.png" class="logo" alt="Logo">  <!-- Logo of the company -->
+                  </td>
+                  
+                  <!-- Navigation Links -->
+                  <td>
+                      <ul>
+                          <li><a href="#"> Home</a></li>
+                          <li><a href="..\html code for product page\productexplore.html">Product</a></li>
+                          <li><a href="..\blog page\blog.html">Blog</a></li>
+                          <li><a href="..\contactus\contact.html">Contact Us</a></li>
+                          <li><a href="..\Aboutus\Aboutus.html">About Us</a></li>
+                      </ul>
+                  </td>
+              </tr>
+          </table>
+      </nav>
+  </header>
+  <!--overview of all page in homepage-->
+     <main>
+      <!-- Main Heading  -->
+  <div class="main-header">
+    <h2><b>Mi-Rar</b></h2>
+  </div>
+
+  <!-- Product Header -->
+  <div class="product-header">
+    <h1>Featured Products</h1>
+  </div>
+
+  <!-- Product Container -->
+  <div class="product-container">
+    <!-- Product 1 -->
+    <div class="product-item" onclick="toggleInfo(1)">
+      <h1>Luxury <hr></h1><!--category of watch-->
+      <img src="..\watch\jacobandcocom_917789963.jpg" alt="Luxury Watch">
+      <div class="product-info" id="info1">
+        <h3>Luxury Watch</h3>
+        <p>Designed for elegance and precision.</p>
+        <p class="price">$500,000</p>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-item" onclick="toggleInfo(2)">
+      <h1>Professional<hr></h1><!--category of watch-->
+      <img src="..\watch\HERO-Vacheron-Constantin-Overseas-Perpetual-Calendar-Ultra-Thin-Skeleton-4300V_120R-B642-scaled.jpg" alt="Professional Laptop">
+      <div class="product-info" id="info2">
+        <h3>Professional Watch</h3>
+        <p>Powerful performance for professionals.</p>
+        <p class="price">$129,900</p>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-item" onclick="toggleInfo(3)">
+      <h1>Smart <hr></h1><!--category of watch-->
+      <img src="..\watch\watch_series_3_incoming_two-wrap_big.gif.large.jpg" alt="Smartphone">
+      <div class="product-info" id="info3">
+        <h3>Smart Watch</h3>
+        <p>Smart, sleek, and user-friendly.</p>
+        <strike><p class="price">$7999</p></strike><!--strike used to cut the text-->
+        <p class="price">After Dis:5000$</p>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleInfo(productId) {
+      const info = document.getElementById(`info${productId}`);
+      if (info.style.display === "block") {
+        info.style.display = "none";
+        info.style.maxHeight = "0";
+      } else {
+        info.style.display = "block";
+        info.style.maxHeight = "200px"; <!--You can adjust the value-->
+      }
+    }
+  </script>
+  <br>
+  <br>
+  <div>
+    <a href="..\html code for product page\productpage.html" class="explore-btn" >Go to Product➔</a>
+  </div>
+  <!-- Exclusive offer  -->
+  <div class="exclusive">
+    <div class="title">
+        <h1>Latest blogs </h1>
+    </div>
+    <div class="exclusive_offer">
+    <div class="flip">
+     
+        <div class="front" style="background-image: url(../watch/smart2.jpg)">
+        <h1 class="text-shadow">SmartWatch</h1>
+        </div>
+        <div class="back" style="background-image: url(../watch/luxuryblog.jpg);">
+        <div class="backtext">
+        <h2>Smart watch <br>keep you <br> updated with <br>Digitalization.</h2><br>
+        </div>
+    </div>
+    </div>
+    <div class="flip"> <!--used to make the boxex flip when we hover over it -->
+        <div class="front" style="background-image: url(../watch/blog.jpg)">
+        <h1 class="text-shadow">Trends of luxury</h1>
+        </div>
+        <div class="back" style="background-image: url(../watch/Black-Modern-Smart-Watch-with-Strap-Resting-on-a-Table_4845285_wh1200.jpg)">
+        <div class="backtext">
+        <h2>Carrying a luxury <br>simply means <br>carrying a loyalty.</h2><br>
+       
+        </div>
+    </div>
+    </div>
+  </div>
+  </div>
+  <div>
+    <a href="..\blog page\blog.html" class="explore-btn" >Blog➔</a><!--link to go in a blog page-->
+
+    <div class="exclusive">
+      <br>
+      <br>
+      <div class="title">
+        <h1>Research</h1>
+      </div>
+      <div class="exclusive_offer">
+      <div class="flip">
+       
+          <div class="front" style="background-image: url(../watch/Screenshot\ 2025-01-19\ 081359.png)">
+          <h1 class="text-shadow">Research</h1>
+          </div>
+          <div class="back" style="background-image: url(../watch/Productreference.png);">
+          <div class="backtext">
+          <h2>Smart watch <br>keep you <br> updated with <br>Digitalization.</h2><br>
+          </div>
+      </div>
+      </div>
+      <div>
+        <h2 style="color: rgb(104, 52, 52);">Hlo ,for more  you can visit our research page where you can see the related references.</h2>
+        <a href="..\research\researchpage.html" class="explore-btn" >Go to Research➔</a>
+    </div>
+  </main>
+  
+    <br>
+    <br>
+  
+
+<div class="image-box-section">
+  <div class="image-box">
+      <div class="image-box-content">
+          <h1>Get in touch with Mi-Rar</h1>
+          <p>Get in touch with us. Your feedback can help us for the further improvement .We will be foucsing on providing quality watches.</p>
+          <div class="button-group">
+              <a href="#contact" class="contact-btn">Contact Us</a>
+               <!-- Message Box (Centered) -->
+            <div>
+              <textarea class="message-box1" rows="4" placeholder="Enter your message here..."></textarea>
+              <button class="submit-btn1">Submit</button>
+          </div>
+          </div>
+      </div>
+      <div class="image-box-image">
+          <img src="..\watch\The_RM_56-02_Sapphire_Richard_Mille_s_Most_Expensive_Watch.Jpg" alt="Watch">
+      </div>
+  </div>
+</div>
+
+     
+     <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h2 class="footer-logo">Mi-Rar</h2><!--Company name include in footer-->
+          <p>
+           We sell the watch with the perfection of luxury. Mi-Rar the brand stand as a watch seller .We provide various category of watch.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Office</h3>
+          <p>
+            New Road, Sundhara, Kathmandu,<br>
+            Kathmandu, PIN 560066, Nepal
+          </p>
+          <a href="mailto:psen25@tbc.edu.np">psen25@tbc.edu.np</a><br>
+          <a href="tel:+977-9743442602">97434426025</a>
+        </div>
+        <div class="footer-section">
+          <h3>Links</h3><!--Links-->
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="productpage.html">Product</a></li>
+            <li><a href="blog.html">Blog </a></li>
+            <li><a href="contactus.html">Contat Us </a></li>
+            <li><a href="Aboutus.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <form id="newsletter-form">
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <button type="submit">➔</button>
+          </form>
+          <div class="social-icons"><!--social sites section-->
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-x"></i></a>
+            
+          </div>
+        </div>
+      </div>
+      <p class="footer-bottom">Mi-Rar © 2026 | All Rights Reserved</p><!--All rights reserved tag-->
+    </footer>
+    <script src="..\javascript\scripts.js"></script>
+     
+
+  
+
+    </body>
+        
+    
+
+    
+</html>

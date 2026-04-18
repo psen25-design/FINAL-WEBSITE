@@ -1,0 +1,290 @@
+body{
+	background-color: black;
+}
+
+	
+
+	
+.box img{
+    margin: 20px;
+width: 300px;
+height: 300px;
+background-color:   #f0f4f7;
+border: 5px solid #f0f4f7;
+border-radius: 40px;
+padding: 30px 30px;
+transition: transform 1s;
+object-fit: contain;
+}
+.box p{
+    display: block;
+    font-size: 20px;
+    text-align: center;
+    color:#FFAE42;
+    margin: auto;
+}
+.box img:hover{
+    transform: scale(1.05);
+    box-shadow: 0px 0px 10px #C0C0C0;
+}
+.box-container{
+    display: flex;
+    justify-content: space-evenly;
+}
+.box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.button{
+    border-radius: 30px;
+            display: inline-grid;
+            margin-top: 16px;
+            margin-left: 10px;
+            background:ghostwhite;
+            color: black;
+            padding: 10px 40px;
+            font-size: 20px;
+            text-align: center;
+            cursor: pointer;
+}
+.button:hover{
+            background:darkgoldenrod ;
+            transition: 1s ease;
+        }
+        .button1{
+    border-radius: 20px;
+            display: inline-grid;
+            margin-top: 12px;
+            margin-left: 5px;
+            background:ghostwhite;
+            color: black;
+            padding: 8px 35px;
+            font-size: 15px;
+            text-align: center;
+            cursor: pointer;
+}
+.button1:hover{
+            background:darkgoldenrod ;
+            transition: 1s ease;
+        }
+        .box-container .box .quantity{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding-top: 16px;
+    padding-bottom: 8px;
+    color: white;
+}
+    .box-container .box .quantity span{
+    padding: 0 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.box-container .box .quantity input{
+    border: white;
+    font-size: 15px;
+    font-weight: bolder;
+    color:black;
+    padding: 8px;
+    background: white;
+    border-radius: 15px;
+
+}
+.box-container .box .price{
+    font-size: 20px;
+    color: goldenrod;
+    padding: 0px;
+}
+.box-container .box .price span{
+    font-size: 20px;
+    color: goldenrod;
+    text-decoration: line-through;
+  }
+    
+
+            
+
+body{
+    
+    background-color: black;
+    
+}
+ 
+h1{
+    text-align: center;
+    
+    font-family:verdana;
+    font-size:20px;
+    text-align:center;
+    color:white;
+    justify-content: space-between
+    
+}
+h4{ 
+    text-align:center;
+    color:whitesmoke;
+    justify-content: space-between;
+}
+.contact{
+    width:90%;
+    position: display;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 18px;
+    font-weight: 50;
+    margin-bottom: 40px;
+    display:flex;
+    justify-content: center;
+    color:whitesmoke;
+    
+
+}
+.contactinfo{
+    padding:10px;
+    position: display;
+    width: 100px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
+h2{
+    text-align: center;
+    color: whitesmoke;
+}
+p{
+    font-family: "Times New Roman";
+    font-style: italic;
+    font-family:verdana;
+    font-size:20px;
+    text-align:center;
+    color: whitesmoke;
+}
+form{
+    width: 100;
+    padding:10px;
+    
+    margin-bottom: 40px;
+    box-sizing: border-box;
+    text-align: center;
+    color:black;
+    font-weight: bold;
+}
+
+.input-group{
+    height: 60px;
+    width: 60px;
+    margin-bottom: 40px;
+    padding:10px;
+    width: 50px;
+    display:flex;
+    box-sizing: border-box;
+    gap: 5px;
+    
+    justify-content: space-between;
+    text-align: center;
+    color:black;
+    font-weight: bold;
+
+}
+.gender{
+    position: relative;
+    display: flex;
+    gap:5px;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+}
+
+input[radio] {
+    margin-bottom: 20px;
+}
+.container{
+    height: 100px;
+    width: 400px;
+    padding:10px;
+    gap: 5px;
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    color:black;
+    font-weight: bold;
+
+}
+
+
+.label{
+    height: 100px;
+    padding: 10px;
+    text-align: center;
+    box-sizing: border-box;
+    color: black;
+    cursor: text;
+    display: flex;
+}
+button{
+    padding: 10px;
+    color:aqua;
+    border:1px;
+    cursor:pointer;
+    text-align: center;
+    
+}
+
+.contactinfo{
+    
+    max-width:60px auto;
+    padding:10px;
+    align-content: right;
+    border: 2px;
+    border-color: burlywood;
+    font-weight: bold;
+    color: black;
+
+}
+p{
+    
+    font: size 18px;
+    text-align:left;
+
+}
+.table, tr, td{
+    border: 1x solid#f0f4f7;
+    text-align: center;
+    width: 100px;
+    padding: 10px;
+    color:black;
+    font-weight: bold;
+    font-family: "times new roman",times,sheriff;
+}
+.text{
+    color: black;
+    font-weight: bold;
+    font-family: "times new roman",times,sheriff;
+}
+.video-container{
+    height: 95%;
+    width: 40%;
+    float: right;
+    background-color: rgba(128, 128, 128, 0.5);
+    padding: 100px;
+    border-radius: 100px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 5px #000;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    
+  }
+  .video-container:hover{
+    transform: scale(1.1);
+    background-color: rgba(128, 128, 128, 0.8);
+    .box-container{
+    display: flex;
+    justify-content: space-evenly;}
+    
+
+

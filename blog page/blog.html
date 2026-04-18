@@ -1,0 +1,587 @@
+<!DOCTYPE html>   
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Mirar Watches - Explore</title>
+    <style>
+        /* styling of the entire page */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+           
+        }
+
+        nav {
+  
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 3; /* Ensures the navbar is on top */
+}
+
+/* Logo Styling */
+nav .logo {
+  height: 50px;
+  margin-right: 20px;
+  
+}
+
+nav .logo:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+<!--Table-->
+nav table {
+  border-collapse: collapse;
+}
+
+nav table td {
+  vertical-align: middle;
+  padding: 10px;
+}
+
+/* Navigation List */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation Links */
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+        
+        /* CSS for styling intro section */
+         .intro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #111;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+        }
+/* for logo container */
+        .intro-logo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+/* Navigation link for the logo */
+        .intro-logo a {
+            display: inline-block;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+
+        }
+        .intro-logo h1{
+            color: white;
+        }
+
+        .intro-logo a:hover {
+            transform: scale(1.1); /* While hovering the size of the element increases by 10%*/
+        }
+
+        .intro-logo img {
+            max-width: 100px;
+            height: auto;
+        }
+
+        .intro-content { 
+            flex: 3; /* Spacing the element through a flex container */
+           padding: 30px;
+            
+        }
+
+        .intro-content h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .intro-content p {
+            font-size: 19.2;
+            color: #bbb;
+        }
+/* Watch card container styling */
+        .explore-container {
+            display: flex;
+            flex-direction: column; /* helps to keep the child element vertically */
+            gap: 60px;
+            padding: 20px;
+        }
+/* Styling individual watch card */
+        .watch-card {
+            background-color: #222;
+            border: 1px solid #555;
+            border-radius: 10px;
+            overflow: hidden; /* to prevent the overflow of content */
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;  /* Smooth animation while hovering */
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 60px;
+        }
+/* Alternating the watch card layout */
+        .watch-card:nth-child(odd) {  /* it is targeted to all the odd-numbered child elements */
+            flex-direction: row;  /* arranging the child elements horizontally */
+        }
+
+        .watch-card:nth-child(even) {
+            flex-direction: row-reverse; /* child elements inside a flex container are arranged from right to left). */
+        }
+
+        .watch-card:hover {
+            transform: translateY(-5px); /* translateY is a  transform function which changes the vertical position of element.(-5px) makes element move upward */
+        }
+
+
+/* Watch card image styling */
+        .watch-card img {
+            width: 400px;
+            height: 400px;
+            display: block;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .watch-card-content {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .watch-card h2 {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .watch-card p {
+            margin: 10px 0;
+            color: #bbb;
+        
+        }
+
+        .watch-card button {
+            margin: 10px 5px;
+            padding: 15px;
+            font-size: 16px;
+            background-color: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .watch-card button:hover {
+            background-color: #666;
+        }
+/* The modal(popup) section styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #111;
+            padding: 20px;
+            width: 900px;
+            height: 550px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+        }
+
+        .modal-content p {
+            margin: 10px;
+            color: #bbb;
+        }
+/* Styling the "close" button */
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #444;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background-color: #666;
+        }
+        footer {
+    background: linear-gradient(90deg, #121212, #333333);
+    color: #fff;
+    padding: 40px 20px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .footer-logo {
+    font-size: 24px;
+    color: #f05422;
+    margin-bottom: 15px;
+  }
+  
+  .footer-section h3 {
+    margin-bottom: 10px;
+    border-bottom: 2px solid white;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-section ul li {
+    margin: 5px 0;
+  }
+  
+  .footer-section ul li a,
+  .footer-section a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  .footer-section a:hover {
+    color: #f05422;
+  }
+  
+  form {
+    display: flex;
+    align-items: center;
+  }
+  
+  form input {
+    padding: 10px;
+    flex: 1;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+  }
+  
+  form button {
+    background: #f05422;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0 5px 5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  form button:hover {
+    background: #fff;
+    color: #f05422;
+  }
+  
+  .social-icons a i {
+    width: 24px;
+    margin-right: 10px;
+    margin: 20px;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+  }
+  
+        
+    </style>
+</head>
+<body>
+
+   
+        <header>
+            <nav>
+                <table>
+                    <tr>
+                        <!-- Logo Section -->
+                        <td>
+                            <img src="..\watch\logo.png" class="logo" alt="Logo">  <!-- Logo of the company -->
+                        </td>
+                        
+                        <!-- Navigation Links -->
+                        <td>
+                            <ul>
+                                <li><a href="..\index page\index.html"> Home</a></li>
+                                <li><a href="..\html code for product page\productexplore.html">Product</a></li>
+                                <li><a href="..\blog page\blog.html">Blog</a></li>
+                                <li><a href="..\contactus\contact.html">Contact Us</a></li>
+                                <li><a href="..\Aboutus\Aboutus.html">About Us</a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </nav>
+        
+    </header>
+   
+<main>
+    <!-- The introduction section -->
+    <div class="intro">
+        <div class="intro-logo">
+            <a href="home.html">
+                <img src="..\watch\logo.png"alt="Mirar Logo"> <!--Inserted logo in left to get back in home option-->
+                <h1>Mi-rar</h1>
+            </a>
+        </div>
+        <div class="intro-content">
+            <h2>Latest Blogs</h2>
+            <p>Here are some latest curated blog posts .</p>
+        </div>
+    </div>
+</main>
+
+    <!-- Watch card section -->
+
+    <div class="explore-container">
+        <!-- Card 1 -->
+        <div class="watch-card">
+            <img src="..\watch\watchblog.png" alt="Advancement of watch designs">
+            <div class="watch-card-content">
+                <h2>Technology on watch industry<hr></h2>
+                <p>From tracing the time using the sun to the birth of portable pomander watches in the 16th century and now the revolution of smart watches through technology. Technology is now taking over the watch designs and sells. </p>
+                <button onclick="openModal('modal1')">Learn More</button>
+            </div>
+        </div>
+
+          <!-- Card 2 -->
+          <div class="watch-card">
+            <img src="..\watch\blogpage.png" alt="Positive impact">
+            <div class="watch-card-content">
+                <h2>Positive impact on the watch design and sells through technology<hr></h2>
+                <p>Electronic commerce also known as ecommerce is the revolutionary technological invention that changed the buying and selling of goods. It has blessed the watch indusrty as tt boosts digital marketing of watches and helps the customers and the merchant buy and sell watches.</p>
+                <button onclick="openModal('modal4')">Learn More</button>
+            </div>
+        </div>
+
+        <!-- Card 3-->
+        <div class="watch-card">
+            <img src="..\watch\smart.jpg"  alt="Negative impact">
+            <div class="watch-card-content">
+                <h2>Negative impact of digitalization on the watch industry<hr></h2>
+                <p>Technology has many postitive impacts but misuse of it can lead to the negative impact. Here are some negative impact of technology on the watch industry.</p>
+                <button onclick="openModal('modal2')">Learn More</button>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="watch-card">
+            <img src="..\watch\Recent consumer trends.png" alt="Recent consumer trends">
+            <div class="watch-card-content">
+                <h2>Recent consumer trends<hr></h2>
+                <p>Wrist Watch has been a symbol of social status. Lately, the demand for luxury watches has been increasing immensely whilst due to the abundant features of smart watches, tech savvy people can be seen preferring a smart watch. As it can boost their efficiency and productivity.
+                </p>
+                <button onclick="openModal('modal3')">Learn More</button>
+            </div>
+        </div>
+
+      
+
+        <!-- Card 6 -->
+        <div class="watch-card">
+            <img src="..\watch\professional.jpg" alt="Professional Watch">
+            <div class="watch-card-content">
+                <h2>Conclusion<hr></h2>
+                <p>
+                    Internet is  a powerhouse that boosts a brand’s image and popularity, with no doubt it plays a significant role in the watch industry as well. Technology has many benefits to offer but misuse of it can cause negative impact as well.
+                    </p>
+                <button onclick="openModal('modal6')">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Learn more option where we can click and know about luxury edition--> 
+    <!-- card 1 content-->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <h3>Impact of Technology on watch industry<hr></h3>
+              
+            In this thriving technological world, technology plays a vital role from development to selling of watches. The traditional watches have been improvised by the technological tools such as the birth of smart watches.The watches are being more innovative and are advancing at a rapid pace. </p>
+            <p>Advancement of watch design revolves around technology. Technology has played a vital role in the watch design especially on smart watches. New features can be seen proceeding to better the smart watch. A normal smartwatch can track your GPS, make a call, track your steps, etc. With Ai blooming, smartwatches will surely be able to do much more with great efficiency, boosting productivity  of watch designs.With technological advancement the craftsmanship of watch making has also been quick. These days the manufacture of watches can be done by using 3d modeling equipment. Many softwares have also been invented that allows the user to customize their watch, this allows a luxury experience for the customers.
+            </p>
+            <p>The watch design of this modern era can be seen heavily influenced by technological advancement. From the design change of the pocket watch to the smartwatch, we can see how swiftly traditional  watches have been made  innovative with the assistance of the internet and technology. Electronic commerce also known as ecommerce is the revolutionary technological invention that changed the buying and selling of goods. With the birth of ecommerce the buying and selling of goods can be done through online medium. It boosts digital marketing of watches and helps the customers and the merchant.You can order the watch anytime anywhere from the world. The selling and buying of watches has been very smooth and easy.This beats the old method of going to the shop and wasting time. The productivity has also been increased and the sales has been clearly seen arising.
+                With  just one click,you can now customize and order any watch you like
+            </p>
+           
+
+            <button class="close-btn" onclick="closeModal('modal1')">Close</button>
+        </div>
+    </div>
+    <!-- card 2 content ecommerce-->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <h3>Negative impact of technology on the watch industry<hr></h3>
+           
+            <p>Watch has been a statement piece that showcases one’s  social status. Due to social media and the internet, luxury watch brands try to create an illusion that owning a luxury watch can make you look like you have a high social status. These kinds of illusion will disrupt a mental peace and make them unrealistically materialistic. 
+            </p>
+            <p>A watch was invented to check the time. With recent  technological advancement a smart watch has been improvised as a small portable wrist phone which is very concerning. With the rapid advancement of technology, A simple watch can somewhat function like a smart watch which has lost the significance of a watch as it does beyond time keeping and works as a gadget. Due to the rise of overconsumption the watches are not being properly discarded which is contributing to global warming. If the watches are not being properly disposed then it will have a long term effect on the ecosystem.
+            </p>
+            <p>Although technology has brought up massive technological advancement the essence of a traditional watch is slowly being washed away as more technological advancement can be seen.The watch industry should also be more interested in the global warming and properly dispose the watches 
+            </p>
+            
+            
+            <button class="close-btn" onclick="closeModal('modal2')">Close</button>
+        </div>
+    </div>
+        <!-- card 3 content Recent consumer trends-->
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <h3>Recent consumer trends<hr></h3>
+            <p>Watch has been a symbol of social status. Lately, the demand for luxury watches has been increasing immensely whilst due to the abundant features of smart watches, tech savvy people can be seen preferring a smart watch. As it can boost their efficiency and productivity.
+            </p>
+            <p>The number of smart watches being used  has been  increasing over the years. It is gaining more popularity than ever. Consumers are  seen preferring smart watches because of the various features and functions it has. A smart watch helps the user to boost efficiency and become productive. Meanwhile, the buyers of luxury watches are skyrocketing each day as well.  In this “materialistic” world where wealth defines your social status more people are leaning toward buying expensive luxury watches. Some of the key features of smart watches include  many fitness features allowing the user to track activities like how many steps they have walked, how many hours they slept for, tracking heart rate and many more. Smart watch is a small device worn on the wrist. Lately people have been switching over to wearing smart watches as it has many benefits to offer. Analog watch can only show time, however a smart watch is basically like a mobile phone but smaller in size.
+            </p>
+            <p>Both the demand for luxury analog watches and smartwatches can be seen parallelly  growing.  A person should buy a watch according to their style, preference and need. 
+            </p>
+            
+            <button class="close-btn" onclick="closeModal('modal3')">Close</button>
+        </div>
+    </div>
+    <!-- card 4 content Smart watch-->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <h3>Positive impact of technology <hr></h3>
+            
+            There has been a groundbreaking notable change in the watch designs and sales in the recent time. The birth of e-commerce has boomed many businesses and the watch industry definitely has gotten the blessing of ecommerce.
+
+Ecommerce: Electronic commerce also known as ecommerce is the revolutionary technological invention that changed the buying and selling of goods. With the birth of ecommerce the buying and selling of goods can be done through online medium. It boosts digital marketing of watches and helps the customers and the merchant.You can order the watch anytime anywhere from the world. 
+<p>In this thriving technological world, the use of Smart watches has been immensely useful as it does beyond timekeeping. Smart watch is a portable device which displays time and has multiple functions. Smart watch technology has been seen advancing at a rapid pace. The customers are also undoubtedly preferring to wear a smartwatch over a regular “normal” analog watch.hese days smart watches have advanced features allowing the user to receive phone, click pictures. Smart watches are small in size but they have a very wide range of usage.The user can also connect their phone with a smart watch and receive calls via their smart watch. Mobile phones and smart watches go hand in hand, the smart watch allows the user to do remote things that  their phone does hence it is very productive to be wearing a smartwatch as comparative to a phone smartwatch is small in size and worn at wrist allowing a easy access to the user.
+
+</p>
+<p>Likewise technology has so much to offer to the watch industry. The benefits includes advancement on the technological tools for the watch design such as 3d modeling, ecommerce, advertisement of the watch, etc</p>
+
+            
+            <button class="close-btn" onclick="closeModal('modal4')">Close</button>
+        </div>
+    </div>
+        
+    <!-- card 6 contenet-->
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <h3>Conclusion<hr></h3>
+            <p><p>At last we can conclude that technology plays a vital role in the watch industry. From the creation, marketing to the selling of watches, internet and technology plays a significant role. Social media is also playing a big role on selling and boosting the marketing of watches.  The more demand for luxury analog watches and smartwatches is seen boosting the production of more watches. However due to the misuse of technology the overconsumption of watches being created and not being properly discarded is worsening. Ecosystem. Likewise more eco-friendly watch design should be implemented with the help of technology. Similarly from the consumer trend we can conclude that smartwatches are gaining more popularity these days as they have many features to offer.  </p></p>
+            <button class="close-btn" onclick="closeModal('modal6')">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+    <footer>
+        <div class="footer-container">
+          <div class="footer-section">
+            <h2 class="footer-logo">Mi-Rar</h2><!--Company name include in footer-->
+            <p>
+             We sell the watch with the perfection of luxury. Mi-Rar the brand stand as a watch seller .We provide various category of watch.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Office</h3>
+            <p>
+              New Road, Sundhara, Kathmandu,<br>
+              Kathmandu, PIN 560066, Nepal
+            </p>
+            <a href="mailto:psen25@tbc.edu.np">psen25@tbc.edu.np</a><br>
+            <a href="tel:+977-9743442602">+977-9743442602</a>
+          </div>
+          <div class="footer-section">
+            <h3>Links</h3><!--Links-->
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a href="productpage.html">Product</a></li>
+              <li><a href="blog.html">Blog </a></li>
+              <li><a href="contactus.html">Contat Us </a></li>
+              <li><a href="Aboutus.html">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <form id="newsletter-form">
+              <input type="email" id="email" placeholder="Enter your email" required>
+              <button type="submit">➔</button>
+            </form>
+            <div class="social-icons"><!--social sites section-->
+              <a href="#"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#"><i class="fa-brands fa-x"></i></a>
+              
+            </div>
+          </div>
+        </div>
+        <p class="footer-bottom">Mi-Rar © 2026 | All Rights Reserved</p><!--All rights reserved tag-->
+      </footer>
+      <script src="scripts.js"></script>
+       
+  
+    
+  
+    
+</body>
+</html>

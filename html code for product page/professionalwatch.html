@@ -1,0 +1,256 @@
+
+<!Doctype html>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="Description" content="A webpage for ProfessionalWatch">
+	<meta name="Keyword" content="ProfessionalWatch">
+	<meta name="author" content="Team 4">
+	<meta http-equiv="refresh" content="120">
+	<link rel="stylesheet" type="text/css" href="..\css\style.css">
+	<title>ProfessionalWatch</title>
+</head>
+<style type="text/css">
+	nav {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        z-index: 3; /* Ensures the navbar is on top */
+    }
+    
+    nav .logo {
+        height: 50px;
+        
+        margin-right: 20px;
+    }
+    
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+    }
+    
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s ease;
+    }
+    
+    nav ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+</style>
+
+
+<header>
+         <nav>
+        <img src="..\watch\logo.png" class="logo" alt="Logo">  <!--Logo of the company-->
+        <ul>
+            <li><a href="..\index page\index.html">Home</a></li>
+            <li><a href="..\html code for product page\productexplore.html">Product</a></li>
+            <li><a href="..\blog page\blog.html">Blog</a></li>
+            <li><a href="..\contactus\contact.html">Contact Us</a></li>
+            <li><a href="..\Aboutus\Aboutus.html">About Us</a></li>
+        </ul>
+    </nav>
+    </header>
+    <br><br><br>
+
+
+<body>
+	<div class="box-container"><!--Code for products of profesional watch-->
+		<div class="box">
+			<a href="..\Watches description\Patek Philippe nautilus gold  dial description.html"><img src="..\watch\professionalwatchpatekphilippe.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Nautilus Moonphase Rose Gold</b></P>
+					<br>
+					<div class="price">$900,000</div>  
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+				<div class="box">
+			<a href="..\Watches description\Patek Philippe nautilus.html"><img src="..\watch\professionalwatchpatekphilippe1.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Nautilus</b></P>
+					<br>
+					<div class="price">$800,000</div>
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>  
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+				<div class="box">
+			<a href="..\Watches description\Patek Philippe Nautilus Travel Time Cronograph.html"><img src="..\watch\Patek-Philippe-Nautilus-Travel-Time-Chronograph-Ref-5990A-6.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Nautilus Travel Time Cronograph</b></P> 
+					<br>
+					<div class="price">$950,000</div> 
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+			</div>
+			<br><br><br>
+
+			<div class="box-container">
+		<div class="box">
+			<a href="..\Watches description\Patek Philippe Cubictus.html"><img src="..\watch\5822P-001_1-600x600.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Cubictus</b></P>
+					<br>
+					<div class="price">$700,000</div> 
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+				<div class="box">
+			<a href="..\Watches description\Patek Philippe Golden Ellipse.html"><img src="..\watch\3.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Golden Ellipse</b></P> 
+					<br>
+					<div class="price">$600,000</div>
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+
+				<div class="box">
+			<a href="..\Watches description\Patek Philippe Nautilus Diamond.html"><img src="..\watch\WatchGuyNYC_PNS077_Patek_Philippe_Nautilus_Diamonds_Mens_Watch_5719-10G-010_grande.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Patek Philippe Nautilus Diamond</b></P> 
+					<br>
+					<div class="price">$1,000,000</div>
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+			</div>
+			<br><br><br>
+
+			<div class="box-container">
+				<div class="box">
+			<a href="..\Watches description\Rolex GMT-Master.html"><img src="..\watch\m126713grnr-0001_drp-upright-bba-with-shadow.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Rolex GMT-Master</b></P>
+					<br>
+					<div class="price">$450,000</div>
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>  
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+				<div class="box">
+			<a href="..\Watches description\Rolex Submarine Date.html"><img src="..\watch\m126613lb-0002_drp-upright-bba-with-shadow.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Rolex Submarine Date </b></P>
+					<br>
+					<div class="price">$500,000</div> 
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+
+				<div class="box">
+			<a href="..\Watches description\Rolex Montres.html"><img src="..\watch\w=400x400.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Rolex Montres </b></P>
+					<br>
+					<div class="price">$499,999</div>
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>  
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>   				
+				</div>
+			</div>
+			<br><br><br>
+			<div class="box-container">
+				<div class="box">
+					<a href="..\Watches description\G-Shock Metal Covered.html"><img src="..\watch\GBM-2100A-1A2ER__43998.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>G-Shock Metal Covered </b></P>
+					<br>
+					<div class="price">$5000</div> 
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>
+					
+				</div>
+
+				<div class="box">
+					<a href="..\Watches description\Casio Pro Trek.html"><img src="..\watch\PRW-6900YL-5JF-1000x1000.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Casio Pro Trek </b></P>
+					<br>
+					<div class="price">$1000</div> 
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div> 
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>
+					
+				</div>
+				<div class="box">
+					<a href="..\Watches description\Seiko Prospex Diver.html"><img src="..\watch\men-s-dive-watch-professional-speciale-edition-silfra.jpg" class="box"></a>
+					<P style="color: goldenrod; margin-top: 10px;" ><b>Seiko Prospex Diver </b></P>
+					<br>
+					<div class="price">$500</div>  
+					<div class="quantity">
+                        <span style="color:goldenrod;">Quantity: </span>
+                        <input type="number" min="1" max="1000" value="1">
+                    
+                    </div>
+					<p style="color: goldenrod; margin-top: 10px;"><button class="button" onclick="buy()">Buy Now</button><button class="button" onclick="Addtocart()">Add to cart</button> </p>
+					
+				</div>
+			</div>
+			
+			<br><br><br>
+				<p style="color: goldenrod; margin-top: 10px;"><a href="..\html code for product page\productpage.html"><button class="button1">Back</button></a> </p>  				
+
+
+
+
+
+
+
+</body>
+<script type="text/javascript">
+					function Addtocart() {
+						alert("Added to cart")
+
+					}
+          function buy(){
+            alert("Thankyour for buying with us ")
+          }
+				</script> 
+</html>
